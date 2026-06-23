@@ -124,6 +124,10 @@ async function bootstrap() {
     maxAge: 86400, // 24 hours
   });
 
+  // Increase payload size limit for large base64 images
+  app.use(require('express').json({ limit: '50mb' }));
+  app.use(require('express').urlencoded({ limit: '50mb', extended: true }));
+
   // Global prefix
   app.setGlobalPrefix('api');
 

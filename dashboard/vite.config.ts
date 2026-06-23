@@ -11,11 +11,18 @@ export default defineConfig({
   },
   server: {
     port: 2886,
+    strictPort: true,
     proxy: {
       '/api': {
         target: 'http://localhost:2785',
         changeOrigin: true,
         secure: false,
+      },
+      '/socket.io': {
+        target: 'http://localhost:2785',
+        changeOrigin: true,
+        secure: false,
+        ws: true,
       },
     },
   },
